@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻公告 - 阳光中学</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .breadcrumb {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: white;
+        }
+        .news-content {
+            padding: 80px 0;
+        }
+        .news-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        .news-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        .news-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .news-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .news-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .news-item:hover img {
+            transform: scale(1.05);
+        }
+        .news-info {
+            padding: 30px;
+        }
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .news-date {
+            color: #667eea;
+            font-weight: 600;
+        }
+        .news-category {
+            background: #f8f9fa;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .news-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .news-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .read-more:hover {
+            color: #764ba2;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+            gap: 10px;
+        }
+        .pagination a {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .pagination a:hover,
+        .pagination a.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .featured-news {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .featured-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .featured-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .featured-content {
+            padding: 40px;
+        }
+        .featured-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .sidebar h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .recent-news {
+            list-style: none;
+        }
+        .recent-news li {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .recent-news li:last-child {
+            border-bottom: none;
+        }
+        .recent-news a {
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        .recent-news a:hover {
+            color: #667eea;
+        }
+        .recent-news .date {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 0.95rem;
+        }
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .featured-item {
+                grid-template-columns: 1fr;
+            }
+            .featured-item img {
+                height: 200px;
+            }
+            .featured-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="阳光中学" onerror="this.style.display='none'">
+                <span>阳光中学</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="about.html" class="nav-link">学校介绍</a></li>
+                <li><a href="news.html" class="nav-link active">新闻公告</a></li>
+                <li><a href="index.html#programs" class="nav-link">教学项目</a></li>
+                <li><a href="index.html#faculty" class="nav-link">师资力量</a></li>
+                <li><a href="contact.html" class="nav-link">联系我们</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>新闻公告</h1>
+            <p>了解学校最新动态和重要通知</p>
+            <div class="breadcrumb">
+                <a href="index.html">首页</a> / 新闻公告
+            </div>
+        </div>
+    </section>
+
+    <!-- 重要新闻 -->
+    <section class="featured-news">
+        <div class="container">
+            <div class="section-title">重要新闻</div>
+            <div class="featured-item">
+                <img src="images/featured-news.jpg" alt="重要新闻" 
+                     onerror="this.src='https://via.placeholder.com/600x300/667eea/ffffff?text=重要新闻'">
+                <div class="featured-content">
+                    <div class="news-meta">
+                        <span class="news-date">2024-01-15</span>
+                        <span class="news-category">学校荣誉</span>
+                    </div>
+                    <h2>我校荣获"全国文明校园"称号</h2>
+                    <p class="news-excerpt">
+                        经过严格评选和实地考察，我校被教育部、中央文明办联合评为"全国文明校园"。这是对我校多年来坚持立德树人、全面发展教育理念的充分肯定，也是对全体师生共同努力的最好回报。学校将以此为新起点，继续深化文明校园建设，为培养德智体美劳全面发展的社会主义建设者和接班人做出更大贡献。
+                    </p>
+                    <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻内容 -->
+    <section class="news-content">
+        <div class="container">
+            <div class="news-filters">
+                <button class="filter-btn active" data-category="all">全部</button>
+                <button class="filter-btn" data-category="school">学校新闻</button>
+                <button class="filter-btn" data-category="notice">通知公告</button>
+                <button class="filter-btn" data-category="activity">校园活动</button>
+                <button class="filter-btn" data-category="honor">荣誉成就</button>
+            </div>
+
+            <div class="main-content">
+                <div class="news-list">
+                    <article class="news-item" data-category="notice">
+                        <img src="images/news-1.jpg" alt="招生简章" 
+                             onerror="this.src='https://via.placeholder.com/400x220/4a90e2/ffffff?text=招生简章'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2024-01-10</span>
+                                <span class="news-category">通知公告</span>
+                            </div>
+                            <h3>2024年春季招生简章发布</h3>
+                            <p class="news-excerpt">我校2024年春季招生工作正式启动，欢迎广大优秀学子报考。本次招生计划600人，设有多个特色班级，包括实验班、国际班等。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="news-item" data-category="activity">
+                        <img src="images/news-2.jpg" alt="科技节" 
+                             onerror="this.src='https://via.placeholder.com/400x220/50c878/ffffff?text=科技节'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2024-01-05</span>
+                                <span class="news-category">校园活动</span>
+                            </div>
+                            <h3>校园科技节圆满落幕</h3>
+                            <p class="news-excerpt">为期一周的校园科技节活动圆满结束，本次活动共有1200名学生参与，展示了300余件科技创新作品，充分展现了学生的创新能力。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="news-item" data-category="school">
+                        <img src="images/news-3.jpg" alt="教师培训" 
+                             onerror="this.src='https://via.placeholder.com/400x220/ff6b6b/ffffff?text=教师培训'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2024-01-02</span>
+                                <span class="news-category">学校新闻</span>
+                            </div>
+                            <h3>我校举办教师专业发展培训</h3>
+                            <p class="news-excerpt">为提升教师专业素养，我校邀请教育专家开展为期三天的专业发展培训，全体教师积极参与，收获颇丰。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="news-item" data-category="honor">
+                        <img src="images/news-4.jpg" alt="竞赛获奖" 
+                             onerror="this.src='https://via.placeholder.com/400x220/f093fb/ffffff?text=竞赛获奖'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2023-12-28</span>
+                                <span class="news-category">荣誉成就</span>
+                            </div>
+                            <h3>我校学生在全国数学竞赛中获佳绩</h3>
+                            <p class="news-excerpt">在刚刚结束的全国中学生数学竞赛中，我校学生表现优异，共获得一等奖3名，二等奖8名，三等奖15名的优异成绩。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="news-item" data-category="activity">
+                        <img src="images/news-5.jpg" alt="文艺演出" 
+                             onerror="this.src='https://via.placeholder.com/400x220/4facfe/ffffff?text=文艺演出'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2023-12-25</span>
+                                <span class="news-category">校园活动</span>
+                            </div>
+                            <h3>新年文艺汇演精彩纷呈</h3>
+                            <p class="news-excerpt">我校新年文艺汇演在学校礼堂隆重举行，师生们带来了精彩的歌舞、相声、小品等节目，现场气氛热烈。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="news-item" data-category="notice">
+                        <img src="images/news-6.jpg" alt="放假通知" 
+                             onerror="this.src='https://via.placeholder.com/400x220/95e1d3/ffffff?text=放假通知'">
+                        <div class="news-info">
+                            <div class="news-meta">
+                                <span class="news-date">2023-12-20</span>
+                                <span class="news-category">通知公告</span>
+                            </div>
+                            <h3>寒假放假安排通知</h3>
+                            <p class="news-excerpt">根据教育局统一安排，我校寒假放假时间为1月15日至2月25日，请各位家长和学生合理安排假期时间。</p>
+                            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 侧边栏 -->
+                <aside>
+                    <div class="sidebar">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索新闻...">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <h3>最新新闻</h3>
+                        <ul class="recent-news">
+                            <li>
+                                <a href="#">我校荣获"全国文明校园"称号</a>
+                                <div class="date">2024-01-15</div>
+                            </li>
+                            <li>
+                                <a href="#">2024年春季招生简章发布</a>
+                                <div class="date">2024-01-10</div>
+                            </li>
+                            <li>
+                                <a href="#">校园科技节圆满落幕</a>
+                                <div class="date">2024-01-05</div>
+                            </li>
+                            <li>
+                                <a href="#">我校举办教师专业发展培训</a>
+                                <div class="date">2024-01-02</div>
+                            </li>
+                            <li>
+                                <a href="#">学生在全国数学竞赛中获佳绩</a>
+                                <div class="date">2023-12-28</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar">
+                        <h3>新闻分类</h3>
+                        <ul class="recent-news">
+                            <li><a href="#" data-category="school">学校新闻 (15)</a></li>
+                            <li><a href="#" data-category="notice">通知公告 (8)</a></li>
+                            <li><a href="#" data-category="activity">校园活动 (12)</a></li>
+                            <li><a href="#" data-category="honor">荣誉成就 (6)</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <a href="#">&laquo;</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">&raquo;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系信息</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 地址：北京市朝阳区阳光大街123号</p>
+                        <p><i class="fas fa-phone"></i> 电话：010-12345678</p>
+                        <p><i class="fas fa-envelope"></i> 邮箱：info@sunshine-school.edu.cn</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">学校介绍</a></li>
+                        <li><a href="news.html">新闻公告</a></li>
+                        <li><a href="index.html#programs">教学项目</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 阳光中学. 保留所有权利. | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 新闻分类过滤功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const newsItems = document.querySelectorAll('.news-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有活动状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // 添加当前按钮的活动状态
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    newsItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                            item.style.animation = 'fadeInUp 0.5s ease-out';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 搜索功能
+            const searchInput = document.querySelector('.search-box input');
+            const searchBtn = document.querySelector('.search-box button');
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                newsItems.forEach(item => {
+                    const title = item.querySelector('h3').textContent.toLowerCase();
+                    const excerpt = item.querySelector('.news-excerpt').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
